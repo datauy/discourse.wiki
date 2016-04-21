@@ -1,3 +1,4 @@
+Como usuario normal:
 git clone https://github.com/rbenv/rbenv.git ~/.rbenv
 echo 'export PATH="$HOME/.rbenv/bin:$PATH"' >> ~/.bashrc
 echo 'eval "$(rbenv init -)"' >> ~/.bashrc
@@ -15,3 +16,18 @@ rbenv global 2.2.3
 gem install bundler
 
 (fuente: https://gorails.com/setup/ubuntu/14.04)
+
+git clone https://github.com/datauy/discourse.git
+
+cd discurse
+
+bundle
+bundle install
+
+redis-server (si no se está ejecutando ya)
+psql: alter role <user> SUPERUSER;
+Necesario para que pueda ejecutar scripts en db
+
+bundle exec rake db:create db:migrate db:test:prepare
+
+
