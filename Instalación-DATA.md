@@ -30,4 +30,5 @@ Necesario para que pueda ejecutar scripts en db
 
 bundle exec rake db:create db:migrate db:test:prepare
 
-
+Para Ubuntu 12.04.5 LTS
+sudo apt-get update && sudo apt-get upgrade
