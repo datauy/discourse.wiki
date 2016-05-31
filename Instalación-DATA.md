@@ -33,6 +33,10 @@ bundle exec rake db:create db:migrate db:test:prepare
 Para Ubuntu 12.04.5 LTS
 sudo apt-get update && sudo apt-get upgrade
 
-Para correr sidekiq (herramienta que procesa los emails y otras tareas):
-bundle exec sidekiq -q critical,low,default -v -L ./log/sidekiq.log -d
+**Para correr sidekiq (herramienta que procesa los emails y otras tareas):**
 
+bundle exec sidekiq -q critical -q low -q default -v -L ./log/sidekiq.log -d
+
+**Cola de trabajos en:**
+
+http://rga.pormibarrio.uy/sidekiq/queues
