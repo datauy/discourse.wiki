@@ -34,9 +34,12 @@ Para Ubuntu 12.04.5 LTS
 sudo apt-get update && sudo apt-get upgrade
 
 
+
 **Para ejecutar discourse:**
 
-- Primero configuramos apache
+- Primero configuramos apache. Se deben instalar los mods: mod-duby y mod-proxy
+
+- Luego crear un sitio con la siguiente configuración: https://github.com/datauy/discourse/wiki/Archivo-de-configuraci%C3%B3n-de-sitio-apache
 
 - Después se corre en el puerto 3000 con el rails server daemonizado
 
