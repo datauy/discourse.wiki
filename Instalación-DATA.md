@@ -34,6 +34,18 @@ Para Ubuntu 12.04.5 LTS
 sudo apt-get update && sudo apt-get upgrade
 
 
+**Configurar discourse para usar el postfix local**
+
+- Dentro del proyecto, editar los archivos: config/environments/development.rb y config/environments/profile.rb. 
+
+En ambos modificar la línea que dice: 
+
+config.action_mailer.smtp_settings = { address: "localhost", port: 25 }
+
+por
+
+config.action_mailer.smtp_settings = { address: "localhost", port: 25, authentication: "none", enable_start_tls: false, openssl_verify_mode: "none" }
+
 
 **Para ejecutar discourse:**
 
