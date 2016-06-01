@@ -33,10 +33,33 @@ bundle exec rake db:create db:migrate db:test:prepare
 Para Ubuntu 12.04.5 LTS
 sudo apt-get update && sudo apt-get upgrade
 
+
+**Para ejecutar discourse:**
+
+- Primero configuramos apache
+
+- Después se corre en el puerto 3000 con el rails server daemonizado
+
+bundle exec rails server -d
+
+
+
 **Para correr sidekiq (herramienta que procesa los emails y otras tareas):**
+
+- Primero hay que actualizar redis-server porque la versión instalada no es compatible con sidekiq
+
+sudo add-apt-repository ppa:chris-lea/redis-server
+sudo apt-get update
+sudo apt-get install redis-server
+
+- Después ejecutar sidekiq para que corra como servicio demonizado
 
 bundle exec sidekiq -q critical -q low -q default -v -L ./log/sidekiq.log -d
 
-**Cola de trabajos en:**
+(discourse trabaja con las colas: critical, low y default)
+
+
+
+**Cola de trabajos y panel de sidekiq se puede ver en:**
 
 http://rga.pormibarrio.uy/sidekiq/queues
