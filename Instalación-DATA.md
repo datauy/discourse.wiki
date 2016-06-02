@@ -64,7 +64,9 @@ bundle exec rails server -d
 - Primero hay que actualizar redis-server porque la versión instalada no es compatible con sidekiq
 
 sudo add-apt-repository ppa:chris-lea/redis-server
+
 sudo apt-get update
+
 sudo apt-get install redis-server
 
 - Después ejecutar sidekiq para que corra como servicio demonizado
